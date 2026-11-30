@@ -232,11 +232,40 @@ html.ios .android-only { display: none; }
 html.android .cta-row a[data-store="google_play"] { order: 1; }
 html.android .cta-row a[data-store="app_store"] { order: 2; }
 
+/* One orange button per row: the visitor's store is primary, the other
+ * store steps back to the outline style. Desktop has no platform class, so
+ * App Store leads there. */
+.cta-row a[data-store="google_play"],
+html.android .cta-row a[data-store="app_store"] {
+  background: transparent;
+  color: var(--text-primary);
+  border-color: var(--border);
+}
+.cta-row a[data-store="google_play"]:hover,
+html.android .cta-row a[data-store="app_store"]:hover {
+  background: var(--bg-elevated);
+  color: var(--electric-blue);
+  border-color: var(--electric-blue);
+}
+html.android .cta-row a[data-store="google_play"] {
+  background: var(--ember);
+  color: #FFFFFF;
+  border-color: var(--ember);
+}
+html.android .cta-row a[data-store="google_play"]:hover {
+  background: var(--ember-hover);
+  color: #FFFFFF;
+  border-color: var(--ember-hover);
+}
+
 /* Header store pill. The header is sticky, so the pill is the store path
  * that is always within reach; the sticky bar below only serves screens too
  * narrow to fit it. */
 .header-right { display: flex; align-items: center; gap: 20px; flex: 0 1 auto; min-width: 0; }
-.store-pill { padding: 8px 14px; font-size: 14px; white-space: nowrap; }
+.store-pill { padding: 8px 14px; font-size: 14px; white-space: nowrap;
+  background: transparent; color: var(--text-primary); border-color: var(--border); }
+/* Quiet in the header so the hero keeps the one orange button on screen. */
+.store-pill:hover { background: var(--bg-elevated); color: var(--ember); border-color: var(--ember); }
 
 /* ZIP delegation block. Panel-styled so it reads as a tool set into the
  * page, not an ad break. Party dots keep the party word in the adjacent
@@ -347,6 +376,12 @@ body.has-sticky footer { padding-bottom: 120px; }
   scrollbar-width: none;
 }
 .shots::-webkit-scrollbar { display: none; }
+/* Mouse users can't swipe, so give them a scrollbar to drag. */
+@media (hover: hover) and (pointer: fine) {
+  .shots { scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
+  .shots::-webkit-scrollbar { display: block; height: 8px; }
+  .shots::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+}
 .phone {
   flex: 0 0 auto;
   scroll-snap-align: center;
