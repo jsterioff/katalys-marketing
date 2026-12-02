@@ -468,11 +468,9 @@ section blockquote cite {
 .content li { margin-bottom: 8px; color: var(--text-secondary); }
 .content strong { color: var(--text-primary); }
 
-/* Callout: uses ember left border to match in-app warning/highlight cards */
 .callout {
   background: var(--bg-elevated);
   border: 1px solid var(--border);
-  border-left: 3px solid var(--ember);
   padding: 16px 20px;
   border-radius: 4px;
   margin: 24px 0;
