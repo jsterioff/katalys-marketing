@@ -8,7 +8,7 @@
 <meta name="keywords" content="Congress, legislation, bills, roll-call votes, civic app, nonpartisan, congressional record, bill tracker, public record, government transparency">
 <meta name="author" content="The Katalys Group LLC">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#0B1B2D">
+<meta name="theme-color" content="#111111">
 <!-- Native Safari store strip. In-app browsers (TikTok/IG/YT) ignore it,
      which is why the header pill and sticky bar below exist too. -->
 <meta name="apple-itunes-app" content="app-id=6764619093">
@@ -41,7 +41,8 @@
 <meta name="twitter:title" content="QuorumCivic | Understand what Congress is doing">
 <meta name="twitter:description" content="A free, nonpartisan app for iOS and Android that turns the congressional record into plain English. Search bills, track roll-call votes, and see who legislation helps or harms.">
 <meta name="twitter:image" content="https://quorumcivic.app/images/og-cover.png">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="home.css">
+<link rel="preload" href="assets/fonts/public-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
 <link rel="icon" type="image/png" sizes="512x512" href="images/favicon-512.png">
 <link rel="apple-touch-icon" href="images/favicon-180.png">
@@ -165,78 +166,106 @@
 </head>
 <body>
 
-<header>
-  <div class="container">
-    <a class="brand" href="index.html">
-      <span class="brand-name">QuorumCivic<span class="spark">.</span></span>
-      <span class="brand-sub">Hidden in plain sight</span>
+<header class="band">
+  <div class="band-inner">
+    <a class="wordmark" href="index.html">
+      <span class="wordmark-name">QuorumCivic<span class="spark">.</span></span>
+      <span class="wordmark-sub">Hidden in plain sight</span>
     </a>
-    <div class="header-right">
-      <nav aria-label="Primary">
-        <a href="https://share.quorumcivic.app/bills"><span class="nav-wide">Bill analyses</span><span class="nav-tight">Bills</span></a>
-        <a href="https://share.quorumcivic.app/members"><span class="nav-wide">Member records</span><span class="nav-tight">Members</span></a>
-        <a class="nav-support" href="support.html">Support</a>
-      </nav>
-      <a class="btn store-pill ios-only" href="https://apps.apple.com/app/quorumcivic/id6764619093?ct=web-header-direct" data-store="app_store" data-placement="header" data-attr="cta-header-ios">App Store</a>
-      <a class="btn store-pill android-only" href="https://play.google.com/store/apps/details?id=com.tkg.quorumcivic&amp;referrer=utm_source%3Dquorumcivic.app%26utm_medium%3Dwebsite%26utm_campaign%3Ddirect%26utm_content%3Dweb-header-direct" data-store="google_play" data-placement="header" data-attr="cta-header-android">Google Play</a>
+    <nav class="band-nav" aria-label="Primary">
+      <a href="https://share.quorumcivic.app/bills"><span class="nav-wide">Bill analyses</span><span class="nav-tight">Bills</span></a>
+      <a href="https://share.quorumcivic.app/members"><span class="nav-wide">Member records</span><span class="nav-tight">Members</span></a>
+      <a href="support.html">Support</a>
+    </nav>
+    <div class="band-store">
+      <a class="store ios-only" href="https://apps.apple.com/app/quorumcivic/id6764619093?ct=web-header-direct" data-store="app_store" data-placement="header" data-attr="cta-header-ios">App Store</a>
+      <a class="store android-only" href="https://play.google.com/store/apps/details?id=com.tkg.quorumcivic&amp;referrer=utm_source%3Dquorumcivic.app%26utm_medium%3Dwebsite%26utm_campaign%3Ddirect%26utm_content%3Dweb-header-direct" data-store="google_play" data-placement="header" data-attr="cta-header-android">Google Play</a>
     </div>
   </div>
+  <p class="band-line"><span>The nonpartisan public record of the 119th Congress<span class="bl-tail">, in plain English</span></span><span class="band-asof" id="band-asof"></span></p>
 </header>
 
-<main class="container">
+<main>
 
-  <div class="hero">
-    <!-- The finding hero. home.js fills this from the share-domain top-story
-         API (the feed bundle's #1 story) and unhides it; the pitch below then
-         demotes to a supporting block. If the fetch never resolves, the pitch
-         simply stays the hero, the pre-2026-08 page unchanged. Why: measured
-         2026-08-18, receipt pages held 50% of readers past 75% depth while
-         this page's pitch held 2.8%. Open with a finding, not marketing. -->
-    <div class="hero-finding" id="hero-finding" hidden>
-      <div class="finding-eyebrow" id="finding-eyebrow">This week's finding</div>
-      <p class="finding-headline" id="finding-headline"></p>
-      <p class="finding-dek" id="finding-dek"></p>
-      <div class="cta-row">
-        <a class="btn" id="finding-link" href="https://share.quorumcivic.app/" data-attr="cta-hero-finding">Read the full receipt</a>
+  <div class="record">
+    <!-- Panel: the finding. home.js fills it from the share-domain top-story
+         API; if that never resolves, the product statement stays the headline.
+         Measured 2026-08-18: receipt pages held 50% of readers past 75% depth
+         while the old pitch held 2.8%, so the page opens on the record. -->
+    <article class="panel finding">
+      <div class="finding-top">
+      <h1 id="finding-headline">See what Congress is doing, and how your own members vote.</h1>
+      <p class="finding-dek" id="finding-dek">Each square on the right is one member of the House, shown by how they voted on the latest passage vote. Enter your ZIP to light up your own representative and see your two senators.</p>
+      <p class="finding-more" id="finding-more" hidden><a id="finding-link" href="https://share.quorumcivic.app/" data-attr="cta-hero-finding">Read the full record</a></p>
+      <p class="finding-source" id="finding-source" hidden></p>
       </div>
-      <p class="finding-source" id="finding-source"></p>
-    </div>
-    <div class="hero-pitch" id="hero-pitch">
-      <h1>Understand what Congress is doing, and what it means.</h1>
-      <p class="tagline">QuorumCivic is a nonpartisan lookup app for the public record, focused on the current Congress, the 119th (2025&ndash;2027). Search legislation, read plain-English bill analysis, follow roll-call votes, and ask questions about Congress in your own words.</p>
-      <div class="cta-row">
-        <a href="https://apps.apple.com/app/quorumcivic/id6764619093?ct=web-hero-direct" class="btn" data-attr="cta-download-ios" data-store="app_store" data-placement="hero">Download on iOS</a>
-        <a href="https://play.google.com/store/apps/details?id=com.tkg.quorumcivic&amp;referrer=utm_source%3Dquorumcivic.app%26utm_medium%3Dwebsite%26utm_campaign%3Ddirect%26utm_content%3Dweb-hero-direct" class="btn" data-attr="cta-download-android" data-store="google_play" data-placement="hero">Download on Android</a>
-        <a href="support.html" class="btn btn-outline" data-attr="cta-contact">Get in touch</a>
+      <p class="statement">QuorumCivic is a free, nonpartisan app for iOS and Android that turns the congressional record into plain English: every bill, every roll-call vote, and the money beside them, each fact traced to its public source. It covers the current Congress, the 119th (2025&ndash;2027), today, and grows as new Congresses convene.</p>
+    </article>
+
+    <!-- Panel: the roll-call board. data/roll-call.json is a snapshot of the
+         House Clerk's own roll-call file (scripts/snapshot_roll_call.py). The
+         ZIP lookup is a stateless call to the share-domain API; the ZIP is
+         never stored or logged server-side, and no analytics event carries it. -->
+    <section class="panel board-panel" aria-labelledby="board-title">
+      <div class="board-head">
+        <div>
+          <h2 id="board-title">Every member of the House, one square.</h2>
+          <p class="board-vote" id="board-vote">Loading the latest House passage vote&hellip;</p>
+        </div>
+        <dl class="tally" id="tally" hidden>
+          <div><dt>Yea</dt><dd id="t-yea"></dd></div>
+          <div><dt>Nay</dt><dd id="t-nay"></dd></div>
+          <div><dt>Not voting</dt><dd id="t-nv"></dd></div>
+        </dl>
       </div>
-    </div>
+      <div class="board" id="board" role="img" aria-label="The roll-call board is loading."></div>
+      <ul class="legend" aria-hidden="true">
+        <li><i class="sq y"></i>Yea</li>
+        <li><i class="sq n"></i>Nay</li>
+        <li><i class="sq nv"></i>Present or not voting</li>
+        <li><i class="sq me"></i>Your representative</li>
+      </ul>
+      <form class="zip-form" id="zip-form" autocomplete="postal-code" novalidate>
+        <label for="zip-input">Find your representative on this vote</label>
+        <div class="zip-field">
+          <input id="zip-input" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" placeholder="ZIP code" required aria-describedby="zip-err">
+          <button type="submit" id="zip-btn">Find my three</button>
+        </div>
+        <p class="zip-err" id="zip-err" role="alert" hidden>A ZIP code is five digits.</p>
+      </form>
+      <p class="zip-note">Your ZIP is sent only to find your district, and is never stored or logged. This browser remembers it so you don't retype it.</p>
+      <p class="source" id="board-source"></p>
+    </section>
   </div>
 
-  <!-- The one interactive element on the page. The lookup is a stateless call
-       to the share-domain API; the ZIP is never stored or logged server-side,
-       and no analytics event carries it. -->
-  <section class="zip-section">
-    <h2>Start with your own three</h2>
-    <p class="zip-intro">One representative and two senators vote in your name. Enter your ZIP to see who they are, straight from the congressional record.</p>
-    <div class="zip-block" id="zip-block">
-      <form class="zip-form" id="zip-form" autocomplete="postal-code">
-        <input id="zip-input" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" placeholder="ZIP code" aria-label="ZIP code" required>
-        <button class="btn" type="submit">Look up</button>
-      </form>
-      <div id="zip-out" aria-live="polite"></div>
-      <div class="zip-cta" id="zip-cta" hidden>
-        <div class="zip-cta-line" id="zip-cta-line">Every vote your members cast, plus their funders and trades, free in the app.</div>
-        <a class="btn ios-only" href="https://apps.apple.com/app/quorumcivic/id6764619093?ct=web-zip-direct" data-store="app_store" data-placement="zip" data-attr="cta-zip-ios">App Store</a>
-        <a class="btn android-only" href="https://play.google.com/store/apps/details?id=com.tkg.quorumcivic&amp;referrer=utm_source%3Dquorumcivic.app%26utm_medium%3Dwebsite%26utm_campaign%3Ddirect%26utm_content%3Dweb-zip-direct" data-store="google_play" data-placement="zip" data-attr="cta-zip-android">Google Play</a>
-      </div>
-      <p class="zip-note">Looked up on this device. Your ZIP is never stored on our servers; this browser remembers it so you don't retype it.</p>
+  <section class="three" id="three" aria-labelledby="three-title">
+    <div class="three-head">
+      <h2 id="three-title">Your own three</h2>
+      <p id="three-intro">One representative and two senators vote in your name. Enter your ZIP above to see who they are and how they voted.</p>
+    </div>
+    <div class="three-out" id="zip-out" aria-live="polite"><div class="members members-idle" aria-hidden="true"><div class="member"><span class="mark idle"></span><div><div class="member-name">Your representative</div><div class="member-seat">House</div></div></div><div class="member"><span class="mark idle"></span><div><div class="member-name">Your senator</div><div class="member-seat">Senate</div></div></div><div class="member"><span class="mark idle"></span><div><div class="member-name">Your senator</div><div class="member-seat">Senate</div></div></div></div></div>
+    <div class="senate" id="senate" hidden>
+      <p class="senate-vote" id="senate-vote"></p>
+      <div class="board board-senate" id="senate-board" role="img"></div>
+    </div>
+    <div class="zip-cta" id="zip-cta" hidden>
+      <p id="zip-cta-line">Every vote your members cast, plus their funders and trades, free in the app.</p>
+      <a class="store ios-only" href="https://apps.apple.com/app/quorumcivic/id6764619093?ct=web-zip-direct" data-store="app_store" data-placement="zip" data-attr="cta-zip-ios">App Store</a>
+      <a class="store android-only" href="https://play.google.com/store/apps/details?id=com.tkg.quorumcivic&amp;referrer=utm_source%3Dquorumcivic.app%26utm_medium%3Dwebsite%26utm_campaign%3Ddirect%26utm_content%3Dweb-zip-direct" data-store="google_play" data-placement="zip" data-attr="cta-zip-android">Google Play</a>
     </div>
   </section>
 
-  <section class="shots-section">
-    <h2>A look inside</h2>
-    <p class="shots-hint">Swipe to explore &rarr;</p>
-    <div class="shots">
+  <p class="trust"><span>Nonpartisan. Every fact traced to its public source. Not a brokerage, not a financial advisor, not a partisan scorecard, and not a news aggregator; it does not endorse candidates or tell you how to vote.</span></p>
+
+  <section class="shots-section" aria-labelledby="shots-title">
+    <div class="shots-head">
+      <h2 id="shots-title">A look inside the app</h2>
+      <div class="shots-nav">
+        <button type="button" class="shots-btn" id="shots-prev" aria-label="Previous screenshots"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button type="button" class="shots-btn" id="shots-next" aria-label="Next screenshots"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <div class="shots" id="shots" tabindex="0" role="region" aria-label="App screenshots">
       <figure class="phone">
         <div class="frame">
           <img src="images/screenshot-intro.jpg" alt="QuorumCivic's opening screen, headlined Civic and built on receipts, made for citizens, asking for a ZIP code to find the user's three representatives and noting that the ZIP stays on the device." loading="lazy" width="232">
@@ -282,8 +311,9 @@
     </div>
   </section>
 
-  <section>
-    <h2>What's inside</h2>
+  <section class="inside" aria-labelledby="inside-title">
+    <h2 id="inside-title">What's inside</h2>
+
     <div class="features">
       <div class="feature">
         <h3>Bill intelligence</h3>
@@ -299,35 +329,30 @@
       </div>
       <div class="feature">
         <h3>Built on public records</h3>
-        <p>Every fact is traceable to its source: Congress.gov, Senate.gov and the House Clerk, the FEC, SEC filings, Senate lobbying disclosures, the Federal Register, USAspending, the FDA, the Census Bureau, BLS, the FBI and the CDC &mdash; 15 government sources in all. No proprietary insider data, no closed sources.</p>
+        <p>Every fact is traceable to its source: Congress.gov, Senate.gov and the House Clerk, the FEC, SEC filings, Senate lobbying disclosures, the Federal Register, USAspending, the FDA, the Census Bureau, BLS, the FBI and the CDC. Fifteen government sources in all. No proprietary insider data, no closed sources.</p>
       </div>
     </div>
   </section>
 
-  <section>
-    <h2>What it isn't</h2>
-    <p>QuorumCivic is a nonpartisan civic information tool. It is not a brokerage, not a financial advisor, not a partisan scorecard, and not a news aggregator. It does not endorse candidates, does not tell you how to vote, and does not provide personalized investment advice. Every piece of intelligence in the app is framed with its source and its limits.</p>
-  </section>
-
-  <section>
+  <section class="prose">
     <h2>Why this was built</h2>
     <p>QuorumCivic didn't start with a mission statement. It started with a handful of what-ifs. What if you could see what your government is actually doing? What if you could follow the money flowing in and out? What if you could lay the donations next to the votes, the trades next to the bills? What if you could see the whole picture, in one place, in plain English?</p>
     <p>None of those should be open questions. Every answer is already public: the bills, the roll calls, the campaign finance, the disclosures. It's just scattered across government databases and buried in legalese.</p>
     <p>QuorumCivic is the answer. A lookup app for the public record. No agenda, no angle, no pitch. Just what's hidden in plain sight.</p>
   </section>
 
-  <section>
+  <section class="prose">
     <h2>About</h2>
     <p>The Katalys Group LLC is a martech consulting company that builds solutions. We take business ideas and make them real. QuorumCivic is one of them, a small, focused lookup engine that turns Congress's daily output into something a citizen can actually read.</p>
     <p>Questions, feedback, or press inquiries: <a href="mailto:hello@quorumcivic.app">hello@quorumcivic.app</a>.</p>
   </section>
 
-  <section class="closing-cta">
+  <section class="closing">
     <h2>See it for yourself</h2>
     <p>QuorumCivic is free on iOS and Android. Look up a bill, a vote, a member, or the money behind them; every fact carries its source.</p>
-    <div class="cta-row">
-      <a href="https://apps.apple.com/app/quorumcivic/id6764619093?ct=web-footer-direct" class="btn" data-attr="cta-footer-ios" data-store="app_store" data-placement="footer">Download on iOS</a>
-      <a href="https://play.google.com/store/apps/details?id=com.tkg.quorumcivic&amp;referrer=utm_source%3Dquorumcivic.app%26utm_medium%3Dwebsite%26utm_campaign%3Ddirect%26utm_content%3Dweb-footer-direct" class="btn" data-attr="cta-footer-android" data-store="google_play" data-placement="footer">Download on Android</a>
+    <div class="closing-row">
+      <a href="https://apps.apple.com/app/quorumcivic/id6764619093?ct=web-footer-direct" class="store" data-attr="cta-footer-ios" data-store="app_store" data-placement="footer">Download on the App Store</a>
+      <a href="https://play.google.com/store/apps/details?id=com.tkg.quorumcivic&amp;referrer=utm_source%3Dquorumcivic.app%26utm_medium%3Dwebsite%26utm_campaign%3Ddirect%26utm_content%3Dweb-footer-direct" class="store" data-attr="cta-footer-android" data-store="google_play" data-placement="footer">Get it on Google Play</a>
     </div>
   </section>
 
