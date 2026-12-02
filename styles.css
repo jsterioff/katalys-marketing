@@ -1,620 +1,116 @@
-/* QuorumCivic marketing site
- * Palette mirrors apps/civic/src/theme/tokens.ts so the marketing surface
- * and the in-app surface share a single visual identity. Honors the user's
- * OS color scheme (same as the app's `auto` default).
+/* QuorumCivic long-form pages (support, privacy, terms, account deletion,
+ * beta, GovTrack comparison). Loaded after home.css, which supplies the
+ * Public Record tokens, Public Sans, the title band and the footer; this
+ * file only sets the reading column. See DESIGN.md.
  */
 
-:root {
-  /* Light theme (Civic light palette) */
-  --bg: #FFFFFF;
-  --bg-elevated: #F5F5F7;
-  --bg-card: #FFFFFF;
-  --border: #D2D2D7;
-
-  --text-primary: #1A1A1F;
-  --text-secondary: #4A4A52;
-  --text-muted: #6E6E73;
-
-  --ember: #BE4700;  /* darker than app token #E55600 so text and white-on-ember pass WCAG AA */
-  --ember-hover: #9E3B00;
-  --on-ember: #FFFFFF;
-  --electric-blue: #0044CC;
-
-  /* Cool mist accent, used in Civic as a soft surface */
-  --cool-mist: #F0F0F6;
-
-  --max-width: 760px;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    /* Dark theme (Civic dark palette) */
-    --bg: #0B0B0F;
-    --bg-elevated: #15151B;
-    --bg-card: #1B1B22;
-    --border: #2A2A33;
-
-    --text-primary: #F5F5F7;
-    --text-secondary: #A0A0AB;
-    --text-muted: #8A8A94;
-
-    --ember: #FF6200;
-    --ember-hover: #FF8533;
-    --on-ember: #0B0B0F;  /* white on bright ember is only 3:1 */
-    --electric-blue: #0052FF;
-
-    --cool-mist: #1B1B22;
-  }
-}
-
-* { box-sizing: border-box; }
-
-html, body {
-  margin: 0;
-  padding: 0;
-  background: var(--bg);
-  color: var(--text-secondary);
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Helvetica, Arial, sans-serif;
-  font-size: 17px;
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-}
-
-a { color: var(--ember); text-decoration: none; }
-a:hover { color: var(--ember-hover); text-decoration: underline; }
-
-.container {
-  max-width: var(--max-width);
+main.content {
+  max-width: var(--max);
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 var(--pad) 72px;
+}
+.content > *, .content section > * { max-width: 56ch; } /* measured in ch so small text gets a narrower column too */
+.content > table, .content > .cta-row { max-width: 720px; }
+
+/* Title block: display type over a keyline, the same opening as a record panel. */
+.page-title {
+  max-width: none;
+  margin: 0;
+  padding-top: 48px;
+  font-size: clamp(34px, 3.4vw, 52px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+.content .page-meta { font-size: 14px; color: var(--ink-3); }
+.page-title + .page-meta {
+  max-width: none;
+  margin: 12px 0 40px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--rule);
 }
 
-/* Header */
-header {
-  border-bottom: 1px solid var(--border);
-  padding: 20px 0;
-  background: var(--bg);
-  position: sticky;
-  top: 0;
-  z-index: 10;
-}
-/* The column is 760px wide, which is the whole budget for brand + nav + store
- * pills. Two rules keep it honest: an explicit gap between the brand and the
- * right-hand group (they used to sit flush and collide), and nowrap on every
- * label so the row overflows visibly during development rather than silently
- * wrapping the brand's two lines into four. The legal links live in the
- * footer only; carrying them up here is what pushed the row past the budget. */
-header .container {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 32px;
-}
-.brand {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.1;
-  flex: 0 0 auto;
-  color: inherit;
-}
-.brand:hover { color: inherit; text-decoration: none; }
-.brand-name {
-  font-weight: 700;
-  font-size: 18px;
-  color: var(--text-primary);
-  letter-spacing: -0.01em;
-  white-space: nowrap;
-}
-.brand-sub {
-  font-size: 12px;
-  font-weight: 400;
-  color: var(--text-secondary);
-  letter-spacing: 0.02em;
-  margin-top: 2px;
-  white-space: nowrap;
-}
-.brand .spark { color: var(--ember); }
-header nav {
-  display: flex;
-  align-items: center;
-  gap: 22px;
-}
-header nav a {
-  font-size: 15px;
-  color: var(--text-secondary);
-  white-space: nowrap;
-}
-header nav a:hover { color: var(--ember); text-decoration: none; }
-header nav a[aria-current="page"] { color: var(--text-primary); font-weight: 600; }
-/* Phone-width labels. Measured at 375px the full labels need 251px of a
- * 203px nav budget, so they are swapped rather than allowed to wrap. */
-.nav-tight { display: none; }
-
-/* Hero */
-.hero {
-  padding: 80px 0 64px;
-  text-align: left;
-}
-.hero h1 {
-  font-size: 44px;
+.content p, .content ul, .content ol { margin: 0 0 16px; color: var(--ink-2); }
+.content ul, .content ol { padding-left: 22px; }
+.content li { margin-bottom: 8px; }
+.content li::marker { color: var(--ink); }
+.content strong { color: var(--ink); font-weight: 650; }
+.content a { color: var(--ink); text-decoration: underline; }
+.content > h2, .content section h2 {
+  margin: 48px 0 14px;
+  font-size: 26px;
+  font-weight: 750;
   line-height: 1.15;
   letter-spacing: -0.02em;
-  color: var(--text-primary);
-  margin: 0 0 24px;
-  font-weight: 700;
 }
-.hero .tagline {
-  font-size: 20px;
-  color: var(--text-secondary);
-  margin: 0 0 32px;
-  max-width: 560px;
-}
-.hero .cta-row {
-  display: flex;
-  gap: 16px;
-  flex-wrap: wrap;
-  align-items: center;
-}
-
-/* Finding hero: the feed's #1 story, filled by home.js. Serif keys it as an
- * editorial finding (the app's hero-statement convention) against the sans
- * pitch. When it renders, .hero-pitch demotes to a supporting block below. */
-.hero-finding { margin: 0 0 56px; }
-.hero-finding .finding-eyebrow {
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--ember);
-  margin: 0 0 14px;
-}
-.hero-finding .finding-headline {
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 38px;
-  line-height: 1.22;
-  letter-spacing: -0.01em;
-  color: var(--text-primary);
-  font-weight: 700;
-  margin: 0 0 18px;
-}
-.hero-finding .finding-dek {
-  font-size: 19px;
-  color: var(--text-secondary);
-  margin: 0 0 26px;
-  max-width: 600px;
-}
-.hero-finding .finding-source {
-  font-size: 13px;
-  color: var(--text-muted);
-  margin: 18px 0 0;
-}
-.hero-pitch.demoted h1 { font-size: 26px; margin-bottom: 14px; }
-.hero-pitch.demoted .tagline { font-size: 16px; margin-bottom: 22px; }
-
-/* Buttons */
-.btn {
-  display: inline-block;
-  padding: 12px 24px;
-  border-radius: 8px;
-  font-weight: 600;
-  font-size: 15px;
-  background: var(--ember);
-  color: var(--on-ember);
-  border: 1px solid var(--ember);
-  transition: background 0.15s ease, border-color 0.15s ease;
-}
-.btn:hover {
-  background: var(--ember-hover);
-  border-color: var(--ember-hover);
-  color: var(--on-ember);
-  text-decoration: none;
-}
-.btn-outline {
-  background: transparent;
-  color: var(--text-primary);
-  border: 1px solid var(--border);
-}
-.btn-outline:hover {
-  background: var(--bg-elevated);
-  color: var(--electric-blue);
-  border-color: var(--electric-blue);
-}
-/* Platform-led store paths. index.html classes <html> as .android or .ios
- * before first paint; single-slot placements (header pill, ZIP CTA, sticky
- * bar) render both stores' links and show the visitor's, and dual rows
- * reorder so the visitor's store comes first. Desktop carries neither class
- * and shows both, so an Android visitor on a laptop still has a Play path.
- * Links stay in the DOM either way so analytics.js decorates every one. */
-html.android .ios-only { display: none; }
-html.ios .android-only { display: none; }
-
-.cta-row a[data-store="app_store"] { order: 1; }
-.cta-row a[data-store="google_play"] { order: 2; }
-.cta-row .btn-outline { order: 3; }
-html.android .cta-row a[data-store="google_play"] { order: 1; }
-html.android .cta-row a[data-store="app_store"] { order: 2; }
-
-/* Header store pill. The header is sticky, so the pill is the store path
- * that is always within reach; the sticky bar below only serves screens too
- * narrow to fit it. */
-.header-right { display: flex; align-items: center; gap: 20px; flex: 0 1 auto; min-width: 0; }
-.store-pill { padding: 8px 14px; font-size: 14px; white-space: nowrap; }
-
-/* ZIP delegation block. Panel-styled so it reads as a tool set into the
- * page, not an ad break. Party dots keep the party word in the adjacent
- * text, never color alone; representative rows stay neutral because the
- * general lookup returns party for senators only. */
-.zip-section .zip-intro {
-  font-size: 17px;
-  color: var(--text-secondary);
-  margin: 0 0 20px;
-  max-width: 560px;
-}
-.zip-block {
-  background: var(--bg-elevated);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 20px 20px 18px;
-}
-.zip-form { display: flex; gap: 10px; }
-.zip-form input {
-  flex: 1;
-  min-width: 0;
-  max-width: 160px;
-  font-size: 16px;
-  padding: 10px 13px;
-  border-radius: 8px;
-  border: 1px solid var(--border);
-  background: var(--bg);
-  color: var(--text-primary);
-  font-family: inherit;
-}
-.zip-form input:focus {
-  outline: 2px solid var(--ember);
-  outline-offset: 1px;
-  border-color: transparent;
-}
-.zip-form .btn { padding: 10px 18px; font-size: 14.5px; cursor: pointer; }
-.zip-err { font-size: 14px; color: var(--ember); margin: 12px 0 0; }
-.zip-note { font-size: 13px; color: var(--text-muted); margin: 14px 0 0; }
-.zip-rows { margin: 14px 0 0; }
-.zip-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 9px 0;
-  border-top: 1px solid var(--border);
-}
-.zip-row:first-child { border-top: none; }
-.pdot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; background: var(--text-muted); }
-.pdot.R { background: #d0453a; }
-.pdot.D { background: #3b74d9; }
-.pdot.I { background: #8b5cf6; }
-.zip-who { flex: 1; font-size: 15px; line-height: 1.4; color: var(--text-primary); }
-.zip-who .seat { color: var(--text-muted); font-size: 13.5px; }
-.zip-ctx { font-size: 12.5px; color: var(--text-muted); margin: 10px 0 0; line-height: 1.5; }
-.zip-cta {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin: 14px 0 0;
-  padding-top: 14px;
-  border-top: 1px solid var(--border);
-}
-.zip-cta[hidden] { display: none; }   /* display:flex would defeat the hidden attr */
-.zip-cta-line { flex: 1; font-size: 14px; line-height: 1.4; color: var(--text-primary); }
-.zip-cta .btn { flex-shrink: 0; padding: 10px 16px; font-size: 14px; }
-
-/* Sticky store bar (narrow screens). home.js toggles .show; it stays hidden
- * whenever any other store button, the header pill included, is on screen. */
-.sticky-bar {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 20;
-  background: var(--bg-elevated);
-  border-top: 1px solid var(--border);
-  transform: translateY(110%);
-  visibility: hidden;
-  transition: transform 0.25s ease, visibility 0.25s;
-  padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
-}
-.sticky-bar.show { transform: translateY(0); visibility: visible; }
-.sticky-inner {
-  max-width: var(--max-width);
-  margin: 0 auto;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-.sticky-line { flex: 1; font-size: 13.5px; line-height: 1.35; color: var(--text-primary); }
-.sticky-bar .btn { flex-shrink: 0; padding: 10px 16px; font-size: 14px; }
-body.has-sticky footer { padding-bottom: 120px; }
-
-/* App screenshots: horizontal scroll-snap strip of CSS phone frames.
- * No JS, swipeable on mobile. Bezel stays dark in both themes (phones read
- * right that way), so it only references the always-dark token values. */
-.shots-section { padding-top: 48px; }
-.shots {
-  display: flex;
-  gap: 24px;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  -webkit-overflow-scrolling: touch;
-  padding: 8px 4px 16px;
-  margin: 0 -24px;          /* bleed to container edges so phones can scroll past */
-  padding-left: 24px;
-  padding-right: 24px;
-  scrollbar-width: none;
-}
-.shots::-webkit-scrollbar { display: none; }
-.phone {
-  flex: 0 0 auto;
-  scroll-snap-align: center;
-  width: 232px;
-  margin: 0;
-}
-.phone .frame {
-  background: #0B0B0F;
-  border: 1px solid #2A2A33;
-  border-radius: 38px;
-  padding: 10px;
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.22);
-}
-.phone img {
-  display: block;
-  width: 100%;
-  border-radius: 28px;
-}
-.phone figcaption {
-  margin-top: 14px;
-  font-size: 14px;
-  line-height: 1.4;
-  color: var(--text-muted);
-  text-align: center;
-  padding: 0 8px;
-}
-.shots-hint {
-  font-size: 14px;
-  color: var(--text-muted);
-  margin: 4px 0 0;
-}
-@media (max-width: 600px) {
-  /* Smaller phones so one + its caption fit the screen and the next phone
-   * peeks in from the right, and that peek is what signals horizontal swipe. */
-  .shots { gap: 16px; scroll-padding-left: 24px; }
-  .phone {
-    width: 62vw;
-    max-width: 250px;
-    scroll-snap-align: start;
-  }
-  .phone .frame { border-radius: 32px; padding: 8px; }
-  .phone img { border-radius: 24px; }
-  .phone figcaption { margin-top: 18px; font-size: 13px; }
-}
-
-/* Sections */
-section {
-  padding: 56px 0;
-  border-top: 1px solid var(--border);
-}
-section h2 {
-  font-size: 28px;
-  letter-spacing: -0.01em;
-  color: var(--text-primary);
-  margin: 0 0 32px;
-  font-weight: 700;
-}
-section h3 {
-  font-size: 19px;
-  color: var(--text-primary);
-  margin: 32px 0 12px;
-  font-weight: 600;
-}
-section blockquote {
-  margin: 32px 0;
-  padding: 4px 0 4px 24px;
-  border-left: 3px solid var(--ember);
-}
-section blockquote p {
-  font-size: 21px;
-  line-height: 1.5;
-  letter-spacing: -0.01em;
-  color: var(--text-primary);
-  margin: 0 0 12px;
-}
-section blockquote cite {
-  font-size: 15px;
-  font-style: normal;
-  color: var(--text-secondary);
-}
-
-/* Feature grid */
-.features {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 32px 40px;
-}
-@media (max-width: 600px) {
-  .features { grid-template-columns: 1fr; }
-}
-.feature h3 {
-  font-size: 17px;
-  color: var(--text-primary);
-  margin: 0 0 8px;
-  font-weight: 600;
-}
-.feature p {
-  margin: 0;
-  color: var(--text-secondary);
-}
-
-/* Content pages */
-.page-title {
-  font-size: 36px;
-  color: var(--text-primary);
-  margin: 56px 0 8px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
-.page-meta {
-  color: var(--text-muted);
-  font-size: 14px;
-  margin: 0 0 40px;
-}
-.content p { margin: 0 0 16px; color: var(--text-secondary); }
-.content ul { margin: 0 0 16px; padding-left: 24px; }
-.content li { margin-bottom: 8px; color: var(--text-secondary); }
-.content strong { color: var(--text-primary); }
-
-.callout {
-  background: var(--bg-elevated);
-  border: 1px solid var(--border);
-  padding: 16px 20px;
-  border-radius: 4px;
-  margin: 24px 0;
-  font-size: 15px;
-  color: var(--text-secondary);
-}
-.callout strong { color: var(--text-primary); }
-/* Callouts on legal pages hold a lead line + list, or several paragraphs.
- * Collapse the outer margins so the panel stays tight. */
-.callout > :first-child { margin-top: 0; }
-.callout > :last-child { margin-bottom: 0; }
-.callout p { margin: 0 0 12px; }
-.callout ul { margin: 4px 0 0; padding-left: 22px; }
-.callout li { margin-bottom: 8px; color: var(--text-secondary); }
-.callout li:last-child { margin-bottom: 0; }
-
-/* Legal-page headings. Scoped to direct children of .content so the
- * section-wrapped support page keeps its own (section h2/h3) scale. */
-.content > h2 {
-  font-size: 24px;
-  color: var(--text-primary);
-  margin: 40px 0 12px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-}
-.content > h3 {
-  font-size: 18px;
-  color: var(--text-primary);
+.content > h3, .content section h3 {
   margin: 28px 0 10px;
-  font-weight: 600;
+  font-size: 19px;
+  font-weight: 750;
+  letter-spacing: -0.01em;
 }
+.content section { margin-top: 8px; }
 
-/* Data table (privacy service providers): hairline rows to match the
- * card/callout surfaces, with an elevated header row. */
+/* Callout: a keylined note on the field, never a tinted card. */
+.callout {
+  margin: 24px 0 32px;
+  padding: 20px 24px;
+  background: var(--field);
+  border-top: 2px solid var(--ink);
+  font-size: 15.5px;
+}
+.callout > :last-child { margin-bottom: 0; }
+.callout p, .callout li { color: var(--ink); }
+
+/* Data tables: ink header rule, soft row rules, no fills. */
 .content table {
   width: 100%;
+  margin: 0 0 24px;
   border-collapse: collapse;
-  border: 1px solid var(--border);
-  margin: 0 0 20px;
   font-size: 15px;
 }
 .content th {
+  padding: 10px 12px 10px 0;
   text-align: left;
-  padding: 10px 14px;
-  background: var(--bg-elevated);
-  color: var(--text-primary);
-  font-weight: 600;
-  border-bottom: 1px solid var(--border);
+  font-weight: 650;
+  border-bottom: 2px solid var(--ink);
 }
 .content td {
-  padding: 10px 14px;
-  border-bottom: 1px solid var(--border);
-  color: var(--text-secondary);
+  padding: 10px 12px 10px 0;
   vertical-align: top;
+  color: var(--ink-2);
+  border-bottom: 1px solid var(--rule-soft);
 }
-.content tr:last-child td { border-bottom: none; }
-.content td:first-child { color: var(--text-primary); font-weight: 600; }
+.content td:first-child { color: var(--ink); font-weight: 650; }
 
 /* FAQ */
-.faq-item {
-  border-bottom: 1px solid var(--border);
-  padding: 20px 0;
-}
-.faq-item:last-child { border-bottom: none; }
-.faq-q {
-  font-weight: 600;
-  color: var(--text-primary);
-  margin: 0 0 8px;
-}
-.faq-a { margin: 0; color: var(--text-secondary); }
+.faq-item { padding: 18px 0; border-bottom: 1px solid var(--rule-soft); }
+.faq-item:last-child { border-bottom: 0; }
+.content .faq-q { margin: 0 0 6px; font-weight: 650; color: var(--ink); }
+.content .faq-a { margin: 0; }
 
-/* Footer */
-footer {
-  margin-top: 80px;
-  padding: 32px 0 48px;
-  border-top: 1px solid var(--border);
-  font-size: 14px;
-  color: var(--text-muted);
-  background: var(--bg);
-}
-footer .footer-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 14px 24px;
-}
-.footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; }
-footer a { color: var(--text-muted); }
-footer a:hover { color: var(--ember); }
-.footer-links a[aria-current="page"] { color: var(--text-secondary); }
-.footer-credit { margin-top: 22px; color: var(--text-muted); }
-
-/* Social profiles. Inline SVG so the row costs no extra request, sized as
- * 36px hit targets rather than bare 20px glyphs, and painted with
- * currentColor so one hover rule covers both themes. */
-.footer-social { display: flex; align-items: center; gap: 4px; }
-.footer-social a {
+/* Buttons. A lone action is the page's one ember control; a row of two
+   store links is an equal choice, so both are outlined (the Ember Rule). */
+.btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 8px;
-  color: var(--text-muted);
-}
-.footer-social a:hover {
-  color: var(--ember);
-  background: var(--bg-elevated);
+  min-height: 48px;
+  padding: 0 22px;
+  background: var(--ember);
+  color: var(--on-ember);
+  font: 650 15px/1 "Public Sans", system-ui, sans-serif;
   text-decoration: none;
+  white-space: nowrap;
 }
-.footer-social a:focus-visible { outline: 2px solid var(--ember); outline-offset: 1px; }
-.footer-social svg { display: block; width: 20px; height: 20px; fill: currentColor; }
+.content .btn { color: var(--on-ember); text-decoration: none; }
+.btn:hover { background: var(--ember-hover); }
+.cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin: 8px 0 32px; }
+.content .cta-row .btn { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+.content .cta-row .btn:hover { background: var(--ink); color: var(--ground); }
 
-@media (max-width: 860px) {
-  /* No room for the pill beside brand + nav once the column starts shrinking.
-   * home.js tests offsetParent, so hiding it here hands the screen to the
-   * sticky bar instead. */
-  .store-pill { display: none; }
-  .header-right { gap: 0; }
-}
-
-@media (max-width: 600px) {
-  .hero h1 { font-size: 32px; }
-  .hero .tagline { font-size: 17px; }
-  .hero-finding .finding-headline { font-size: 29px; }
-  .hero-finding .finding-dek { font-size: 17px; }
-  .hero-pitch.demoted h1 { font-size: 22px; }
-  .page-title { font-size: 28px; }
-  .brand-name { font-size: 15px; }
-  .brand-sub { font-size: 11px; }
-  header nav a { font-size: 13px; }
-  header nav { gap: 14px; }
-  header .container { gap: 12px; }
-  .nav-wide { display: none; }
-  .nav-tight { display: inline; }
-  .footer-social { margin-left: -8px; }
-}
-
-/* 320px-class screens. Even abbreviated, brand + three links overrun the
- * column by a few pixels, so Support steps out of the header here; the hero's
- * "Get in touch" button and the footer still carry it. */
-@media (max-width: 360px) {
-  header .container { gap: 10px; }
-  header nav { gap: 12px; }
-  header nav .nav-support { display: none; }
+@media (max-width: 760px) {
+  .page-title { padding-top: 32px; }
+  .content > h2, .content section h2 { font-size: 22px; margin-top: 40px; }
+  .content table { font-size: 14px; }
 }

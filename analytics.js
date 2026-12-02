@@ -247,8 +247,8 @@
   // repo's docs/handoff/apex_source_tags_2026-08-20.md addendum. Properties
   // NOT on the campaign list (click_id_type, referrer_host) still register()
   // safely. An explicit utm_source on the URL always wins; this only ever
-  // appends when one is absent. On localhost init() is skipped and
-  // window.posthog stays a queueing stub, so all of this safely no-ops.
+  // appends when one is absent. On localhost init() is skipped and the stub
+  // has no register()/capture(), so the typeof guard below returns early.
   function capturePageview() {
     var ph = window.posthog;
     if (!ph || typeof ph.register !== 'function' || typeof ph.capture !== 'function') return;

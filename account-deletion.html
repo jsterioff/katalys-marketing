@@ -7,7 +7,7 @@
 <meta name="description" content="How to delete your QuorumCivic account and its data, either in the app or by emailing us. Deletion is immediate and we honor requests regardless of where you live.">
 <meta name="author" content="The Katalys Group LLC">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#0B1B2D">
+<meta name="theme-color" content="#111111">
 <link rel="canonical" href="https://quorumcivic.app/account-deletion">
 
 <meta property="og:site_name" content="QuorumCivic">
@@ -24,17 +24,20 @@
 <meta name="twitter:title" content="Account Deletion | QuorumCivic">
 <meta name="twitter:description" content="How to delete your QuorumCivic account and its data.">
 <meta name="twitter:image" content="https://quorumcivic.app/images/og-cover.png">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="home.css?v=20261202b">
+<link rel="stylesheet" href="styles.css?v=20261202b">
+<link rel="preload" href="assets/fonts/public-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
 <link rel="icon" type="image/png" sizes="512x512" href="images/favicon-512.png">
 <link rel="apple-touch-icon" href="images/favicon-180.png">
 <script>
     !function(t,e){var o,n,p,r;e.__SV||(window.posthog && window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="Mi Ri init Vi Gi Rr Wi Ji Bi capture calculateEventProperties tn register register_once register_for_session unregister unregister_for_session an getFeatureFlag getFeatureFlagPayload getFeatureFlagResult isFeatureEnabled reloadFeatureFlags updateFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSurveysLoaded onSessionId getSurveys getActiveMatchingSurveys renderSurvey displaySurvey cancelPendingSurvey canRenderSurvey canRenderSurveyAsync un identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset setIdentity clearIdentity get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException addExceptionStep captureLog startExceptionAutocapture stopExceptionAutocapture loadToolbar get_property getSessionProperty nn Xi createPersonProfile setInternalOrTestUser sn Hi cn opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing get_explicit_consent_status is_capturing clear_opt_in_out_capturing Ki debug Lr rn getPageViewId captureTraceFeedback captureTraceMetric Di".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
     // Dev traffic must not reach the production project: localhost:4173, this
-    // repo's preview server, was reporting into it. Skipping init() is safe:
-    // the snippet above installed a queueing stub as window.posthog, so every
-    // register()/capture() call site still works and simply no-ops; array.js
-    // is never fetched and nothing is sent.
+    // repo's preview server, was reporting into it. Skipping init() leaves
+    // window.posthog as a bare stub WITHOUT capture()/register() (the snippet
+    // only adds those inside init()), so every call site must check
+    // typeof posthog.capture === 'function' first; analytics.js and home.js
+    // do. array.js is never fetched and nothing is sent.
     var _phDev = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)
               || location.hostname.endsWith('.local');
     if (!_phDev) posthog.init('phc_Mk93JjswGSCQy5031MKU7B9BWXFJoZqyWjg4h3icd2X', {
@@ -55,20 +58,19 @@
 </head>
 <body>
 
-<header>
-  <div class="container">
-    <a class="brand" href="index.html">
-      <span class="brand-name">QuorumCivic<span class="spark">.</span></span>
-      <span class="brand-sub">Hidden in plain sight</span>
+<header class="band">
+  <div class="band-inner">
+    <a class="wordmark" href="index.html">
+      <span class="wordmark-name">QuorumCivic<span class="spark">.</span></span>
+      <span class="wordmark-sub">Hidden in plain sight</span>
     </a>
-    <div class="header-right">
-      <nav aria-label="Primary">
+    <nav class="band-nav" aria-label="Primary">
         <a href="https://share.quorumcivic.app/bills"><span class="nav-wide">Bill analyses</span><span class="nav-tight">Bills</span></a>
         <a href="https://share.quorumcivic.app/members"><span class="nav-wide">Member records</span><span class="nav-tight">Members</span></a>
-        <a class="nav-support" href="support.html">Support</a>
+        <a href="support.html">Support</a>
       </nav>
-    </div>
   </div>
+  <p class="band-line"><span>The nonpartisan public record of the 119th Congress<span class="bl-tail">, in plain English</span></span></p>
 </header>
 
 <main class="container content">
