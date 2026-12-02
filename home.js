@@ -369,7 +369,9 @@
         var r = el.getBoundingClientRect();
         if (r.top < window.innerHeight && r.bottom > 0) return true;
       }
-      return false;
+      // the ZIP field is the page's primary action; never cover it
+      var z = $('zip-form').getBoundingClientRect();
+      return z.top < window.innerHeight && z.bottom > 0;
     }
 
     function sync() {
