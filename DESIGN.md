@@ -127,7 +127,7 @@ components:
 
 # Design System: QuorumCivic
 
-Scope: this system is the shipped home page (`index.html`, `home.css`, `home.js`). The other pages (`privacy.html`, `terms.html`, `account-deletion.html`, support) still run on the older `styles.css` and are not yet migrated; nothing here describes them, and new work on those pages should migrate toward this system rather than extend `styles.css`.
+Scope: every page on quorumcivic.app. `home.css` carries the system (tokens, Public Sans, the title band, the footer) and is loaded by all pages; the home page adds `home.js`. The long-form pages (`privacy.html`, `terms.html`, `account-deletion.html`, `support.html`, `govtrack.html`, `beta.html`) load `styles.css` after it, which only sets the reading column: a 56ch measure, a display-size page title over a full-width keyline, callouts on the `field` with a 2px ink top rule, tables with an ink header rule and soft row rules, and outlined store pairs (a lone action stays ember). Both stylesheets share one `?v=` tag in each page's `<head>`; bump it on every change to either.
 
 ## Overview
 
@@ -269,4 +269,4 @@ Four keylined columns under a 2px ink rule: 19px/750 head, 15.5px `ink-2` body. 
 - **Don't** use ember for headings, links, icons, charts or decoration.
 - **Don't** add uppercase tracked labels or kickers above headings.
 - **Don't** introduce a second typeface.
-- **Don't** apply this system's tokens piecemeal to pages still on `styles.css`; migrate a page whole.
+- **Don't** put tokens, band or footer rules in `styles.css`; they live in `home.css` so every page stays in step.
