@@ -13,10 +13,11 @@
 
   --text-primary: #1A1A1F;
   --text-secondary: #4A4A52;
-  --text-muted: #8E8E93;
+  --text-muted: #6E6E73;
 
-  --ember: #E55600;
-  --ember-hover: #C44A00;
+  --ember: #BE4700;  /* darker than app token #E55600 so text and white-on-ember pass WCAG AA */
+  --ember-hover: #9E3B00;
+  --on-ember: #FFFFFF;
   --electric-blue: #0044CC;
 
   /* Cool mist accent, used in Civic as a soft surface */
@@ -35,10 +36,11 @@
 
     --text-primary: #F5F5F7;
     --text-secondary: #A0A0AB;
-    --text-muted: #6E6E78;
+    --text-muted: #8A8A94;
 
     --ember: #FF6200;
     --ember-hover: #FF8533;
+    --on-ember: #0B0B0F;  /* white on bright ember is only 3:1 */
     --electric-blue: #0052FF;
 
     --cool-mist: #1B1B22;
@@ -197,14 +199,14 @@ header nav a[aria-current="page"] { color: var(--text-primary); font-weight: 600
   font-weight: 600;
   font-size: 15px;
   background: var(--ember);
-  color: #FFFFFF;
+  color: var(--on-ember);
   border: 1px solid var(--ember);
   transition: background 0.15s ease, border-color 0.15s ease;
 }
 .btn:hover {
   background: var(--ember-hover);
   border-color: var(--ember-hover);
-  color: #FFFFFF;
+  color: var(--on-ember);
   text-decoration: none;
 }
 .btn-outline {
