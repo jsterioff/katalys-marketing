@@ -6,7 +6,7 @@ colors:
   ink: "#111111"
   ink-2: "#3A3D44"
   ink-3: "#5B5F68"
-  field: "#D9DCE1"
+  field: "#F2E3A6"
   rule: "#111111"
   rule-soft: "#C9CDD3"
   band: "#111111"
@@ -135,7 +135,7 @@ Scope: every page on quorumcivic.app. `home.css` carries the system (tokens, Pub
 
 QuorumCivic is set like a government public-information program: a black title band capped by a heavy rule, then a white ground divided by 1px black keylines into panels on a 5/12 + 7/12 grid. The record itself is the hero. Figures never float alone; each sits beside its source and as-of date. One plain grotesque (Public Sans, self-hosted variable) carries everything, pushed to heavy weights (750 to 800) with tight negative tracking for display and left at 400 for reading.
 
-Density is that of a well-kept document: generous gutters (40px), flush-left text, keylines instead of boxes, and almost no ornament. Color is withheld so that the one warm hue means something. Ember appears only where the visitor is personally involved: their own three members and the action that gets them there.
+Density is that of a well-kept document: generous gutters (40px), flush-left text, keylines instead of boxes, and almost no ornament. Color is withheld so that what remains means something: one notice-yellow surface marks where the record itself is laid out, and one warm hue marks the visitor. Ember appears only where the visitor is personally involved: their own three members and the action that gets them there.
 
 Light and dark modes follow `prefers-color-scheme`. Dark inverts the program to a near-black ground with gray keylines and a pure black band; ember brightens to the spark orange and keeps the same job.
 
@@ -143,13 +143,13 @@ Light and dark modes follow `prefers-color-scheme`. Dark inverts the program to 
 - Black title band with a ground hairline and heavy 8px black rule beneath it; the band returns as the closing bookend.
 - 1px keylines (`rule`) divide panels; softer keylines (`rule-soft`) divide items within a panel.
 - Square corners everywhere except the phone screenshots.
-- Cool gray field (`field`) as the only tinted surface, behind the roll-call board and the post-lookup call to action.
+- Notice-yellow field (`field`) as the only tinted surface, behind the roll-call board, the post-lookup call to action and the long-form callouts, like a posted public notice.
 - Ember is a rule, not an accent.
 - Every figure travels with its source and date.
 
 ## Colors
 
-A black, white and cool-gray public-information palette with a single rationed warm orange.
+A black-and-white public-information palette with one notice-yellow surface and a single rationed warm orange. Yellow is a surface, never text, a rule or a vote side.
 
 ### Primary
 - **Ember** (`ember`): your own representative's square on the board, the marks beside your three members, the ZIP submit button and the store buttons. Darkens to **Ember Deep** (`ember-hover`) on hover. In dark mode it becomes the brighter spark orange with near-black text (`on-ember` flips to #0B0B0F).
@@ -160,7 +160,7 @@ A black, white and cool-gray public-information palette with a single rationed w
 - **Program Black** (`ink`, `rule`, `band`): text, primary keylines and the title band. Dark: ink #F2F3F5, rule #9A9EA7, band #000000.
 - **Graphite** (`ink-2`): secondary text, deks, legends, captions.
 - **Slate** (`ink-3`): metadata, sources, as-of dates, placeholders.
-- **Record Field** (`field`): the cool gray behind the roll-call board and the zip-cta strip. Dark: #17191D.
+- **Notice Yellow** (`field`): the pale public-notice yellow behind the roll-call board, the zip-cta strip and the long-form callouts. Ink, ink-2 and ink-3 all clear AA on it, and the ember square keeps a 4:1 contrast against it. Dark: #332B10, a deep gold.
 - **Soft Keyline** (`rule-soft`): dividers between members and feature columns.
 - **Band Gray** (`band-ink-2`): secondary text on the band.
 - **Vote squares** (`sq-yea` filled ink, `sq-nay` ground with 1.5px ink inset ring, `sq-not-voting` mid gray): the board's only vocabulary. Vote sides are distinguished by fill, never by party colors.
@@ -207,7 +207,7 @@ The roll-call board is a CSS grid of squares: 44 columns on desktop, 30 at table
 
 ## Elevation & Depth
 
-Flat. Depth comes from keylines, the black band and the gray field, never from shadow. The single exception is the phone screenshot frame, a dark device bezel with a soft drop shadow so the screenshots read as physical devices.
+Flat. Depth comes from keylines, the black band and the yellow field, never from shadow. The single exception is the phone screenshot frame, a dark device bezel with a soft drop shadow so the screenshots read as physical devices.
 
 ### Shadow Vocabulary
 - **Device** (`box-shadow: 0 10px 24px -14px rgba(0, 0, 0, .5)`): phone screenshot frames only.
